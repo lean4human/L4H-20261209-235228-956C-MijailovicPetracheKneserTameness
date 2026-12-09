@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235228-956C-MijailovicPetracheKneserTameness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n,k$ with $2k+1\\le n\\le 3k-2$, let $K(n,k)$ be the graph of all $k$-element subsets of $\\{1,\\ldots,n\\}$, with adjacency given by disjointness. Classify exactly the parameters for which $K(n,k)$ is tame in the sense of Definition 5.1 at every pair of distinct vertices, including adjacent pairs.\n\nWriting $r=n-2k$, the classification established by the cited TrureTuring formalization is the following necessary and sufficient condition. Let $T(A,B)$ denote tameness at $(A,B)$ in $K(n,k)$. Prove that for every $n,k$ in the stated range,\n$$\n\\begin{gathered}\n\\bigl(\\forall A,B\\in V(K(n,k)),\\ A\\ne B\\implies T(A,B)\\bigr)\\\\\n\\iff\\bigl(r=1\\bigr)\\lor\\bigl(r=2\\land k\\not\\equiv 3\\pmod 4\\bigr).\n\\end{gathered}\n$$",
+          "title": "Mijailovic–Petrache Question 9.1 on tameness of Kneser graphs",
+          "value": "This classification determines exactly when the counting lower bound for Lin–Lu–Yau curvature in Corollary 5.5 applies at every distinct pair within the remaining Kneser parameter range."
+        },
+        "zh": {
+          "statement": "设正整数 $n,k$ 满足 $2k+1\\le n\\le 3k-2$，Kneser 图 $K(n,k)$ 的顶点为 $\\{1,\\ldots,n\\}$ 的全部 $k$ 元子集，两个顶点在对应子集不交时相邻。请确定恰好哪些参数使得该图在每一对不同顶点处均满足定义 5.1 的驯性，其中也包括相邻顶点对。\n\n令 $r=n-2k$，所引 TrureTuring 形式化解答给出的分类是如下必要充分条件。用 $T(A,B)$ 表示 $K(n,k)$ 在 $(A,B)$ 处的驯性。证明对上述范围内的每一对 $n,k$，均有\n$$\n\\begin{gathered}\n\\bigl(\\forall A,B\\in V(K(n,k)),\\ A\\ne B\\implies T(A,B)\\bigr)\\\\\n\\iff\\bigl(r=1\\bigr)\\lor\\bigl(r=2\\land k\\not\\equiv 3\\pmod 4\\bigr).\n\\end{gathered}\n$$",
+          "title": "Mijailovic–Petrache 问题 9.1：Kneser 图的驯性分类",
+          "value": "该分类精确确定在 Kneser 图的剩余参数范围内，何时每一对不同顶点均可应用推论 5.5，借邻域分层计数得到 Lin–Lu–Yau 曲率的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Víctor Mijailovic",
+          "Mircea Petrache"
+        ],
+        "locator": "arXiv:2612.06772v1. §9, printed p. 46, Question 9.1, tameness clause. Definition 5.1 and Lemma 5.2, printed pp. 22–23.",
+        "path": "README.md",
+        "prior_credit": "Mijailovic and Petrache define tameness, prove Lemma 5.2 and pose the classification in Question 9.1. The TrureTuring contributors prove the full classification in Transport.kneser_sourceTame_iff at the fixed revision. For $r=n-2k$, the necessary and sufficient condition is $r=1$ or $r=2$ and $k\\not\\equiv 3\\pmod 4$.",
+        "revision": "e169f24be427e5ae50e44fc1ee1802d9706846a7",
+        "sha256": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88"
+      },
+      "state": "preparing",
+      "target_digest": "f3a4bb4cd98e44abcbbeea6ac879e5967db4b2595628941575cb5e959a632438"
+    }
+  }
 }
