@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval is empty for k below three and contains n=7 when k=3.",
+      "clause": "parameter-range",
+      "conclusion": "The same pair of bounds governs the full classification, including both directions of the equivalence.",
+      "definitions": "Positive integer parameters in the manuscript identify the same domain as the bounded natural parameters.",
+      "dependencies": "Elementary arithmetic gives k≥3, n>2k and 1≤n−2k≤k−2 within the stated interval.",
+      "hypotheses": "The lower bound is inclusive at 2k+1 and the upper bound is inclusive at 3k−2.",
+      "nonvacuity": "The graph K(7,3) shows that the premises of the universal parameter statement can hold.",
+      "quantifiers": "Both n and k range over natural numbers and both bounds are premises for every parameter pair.",
+      "scope_and_credit": "The authors choose precisely this interval in the ordinary tameness clause of Question 9.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction permits disjoint subsets because n≥2k+1 and also permits distinct subsets with overlap.",
+      "clause": "kneser-graph",
+      "conclusion": "Disjointness is the entire adjacency relation on the finite set of all these vertices.",
+      "definitions": "The bijection from Fin n to the integers 1 through n sends each k-element finite set to its corresponding paper vertex.",
+      "dependencies": "Target.lean constructs the graph in Mathlib, and the Kneser.reachable theorem in Distance.lean gives reachability at these parameters.",
+      "hypotheses": "Positive k makes self-disjointness impossible, so disjointness gives a simple undirected graph.",
+      "nonvacuity": "The subsets {1,2,3} and {4,5,6} are adjacent vertices in the admissible K(7,3).",
+      "quantifiers": "For each admissible n and k, every vertex is a member of the type of subsets of size k.",
+      "scope_and_credit": "The vertices and edges are specified by Mijailovic and Petrache in section 7.6 on printed page 39.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent centers have distance one, so the signed offset minus one gives a valid zero distance.",
+      "clause": "all-distinct-pairs",
+      "conclusion": "The left side of the equivalence is graph-wide ordinary tameness as defined in Definition 5.1.",
+      "definitions": "TameAt is a property of the two centers in the Kneser graph at the fixed parameters.",
+      "dependencies": "Fixed Distance.lean lines 280–285 give reachability, so distances for the distinct centers are positive.",
+      "hypotheses": "Adjacency and nonadjacency are both allowed because the pair hypothesis only excludes equality.",
+      "nonvacuity": "The admissible K(7,3) contains both disjoint and overlapping distinct subsets, so both types are tested.",
+      "quantifiers": "The property ranges over every A and B in the same vertex type, with A≠B as the only pair premise.",
+      "scope_and_credit": "Definition 5.1 supplies the all-distinct-pairs quantifier used by the tameness clause of Question 9.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an adjacent pair the tests use distances one and two to the reference center.",
+      "clause": "reference-layers",
+      "conclusion": "Target gammaStar and gammaPlus implement the two distance tests with G.Adj x u as the membership premise.",
+      "definitions": "The star layer uses the distance D and the plus layer uses D+1, where D is the distance between the centers.",
+      "dependencies": "Section 3 starts with neighbors of y, and graph distance symmetry gives the stated x-side convention after swapping names.",
+      "hypotheses": "The centers are distinct vertices in the connected Kneser graph, and N(x) is its actual neighborhood.",
+      "nonvacuity": "A given star or plus layer may be empty according to the graph distances and the chosen centers.",
+      "quantifiers": "Each comprehension tests every candidate u adjacent to x against the same reference center y.",
+      "scope_and_credit": "The original paper supplies the base layers in section 3 on printed pages 12–13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since D≥1, Nat subtraction in the minus layer agrees with the signed paper expression, including the value zero.",
+      "clause": "matching-layers",
+      "conclusion": "Target withWitness yields the three stated sets, and exchanging x and y yields their opposite-side counterparts.",
+      "definitions": "The minus layer uses opposite star at D−1, zero uses full opposite plus at D, and one uses zero-removed plus on both sides at D+1.",
+      "dependencies": "Section 3 and Remark 3.1 justify the opposite layers, which agree with Matching.lean lines 134–146.",
+      "hypotheses": "Membership in the appropriate local base layer is required before the existential distance test.",
+      "nonvacuity": "Empty witness sets simply give empty layers, while a neighbor meeting the zero test is excluded from layer one.",
+      "quantifiers": "Each tested neighbor qualifies exactly when there exists an opposite witness in the specified reference layer.",
+      "scope_and_credit": "The ordinary-tameness target uses the three witness layers defined by the authors in section 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both-empty parts admit the empty matching, and an empty part paired with a nonempty part cannot be perfectly matched.",
+      "clause": "tagged-layer-matchings",
+      "conclusion": "An edge-preserving bijection is exactly a perfect matching covering both tagged parts of the layer graph.",
+      "definitions": "The two subtypes serve as separately tagged left and right parts of Bⁱ, with cross edges at exactly D+i.",
+      "dependencies": "Section 4 defines Bⁱ, and layerPerfectMatching_iff_equiv in Matching.lean lines 171–184 gives the corresponding equivalence.",
+      "hypotheses": "A left and right occurrence represent different bipartite vertices even when their underlying graph vertices coincide.",
+      "nonvacuity": "A nonempty layer requires all vertices on each side to be covered, which imposes the matching constraints from the paper.",
+      "quantifiers": "For each of the three layers the witness is a bijection of both sides and the edge condition holds on every left vertex.",
+      "scope_and_credit": "The manuscript follows the authors' tagged layer graphs on page 17, and the Lean target encodes their perfect matchings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct reachable centers ensure positive degree, and the two marginal systems are valid also when a layer is empty on both sides.",
+      "clause": "controlledness",
+      "conclusion": "The target expresses controlledness together with the balance conditions through the perfect-matching equivalence of Lemma 5.2.",
+      "definitions": "Extending the plan by zero off the layer edges allows the marginal sums to run over the entire opposite part.",
+      "dependencies": "Definition 4.2 gives both orientations, and Transport.lean lines 31–49, 183–198 and 220–235 formalize their role.",
+      "hypotheses": "For Definition 5.1 these controlled transport conditions accompany equal degrees and equal opposite layer sizes.",
+      "nonvacuity": "Each vertex of a nonempty layer on the exact side must carry the positive reciprocal degree as its marginal.",
+      "quantifiers": "For each signed layer independently, one nonnegative plan satisfies one of the two globally quantified marginal orientations.",
+      "scope_and_credit": "The two orientations of partial transport are due to the paper's authors, with their use here confined to ordinary tameness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A layer with two empty parts satisfies the matching condition, which agrees with the empty weight plan.",
+      "clause": "tame-at",
+      "conclusion": "By Lemma 5.2 the three transport conditions with balanced sizes are equivalent to one perfect matching on each layer at equal degrees.",
+      "definitions": "Definition 5.1 combines controlledness, equality of opposite layer sizes on each layer, and equality of degrees.",
+      "dependencies": "Definition 5.1 and Lemma 5.2 give the equivalence, which Transport.lean lines 220–235 state for finite graphs with distinct reachable centers.",
+      "hypotheses": "The graph is finite, and the pair is distinct and reachable so that the degrees in the transport representation are positive.",
+      "nonvacuity": "The predicate checks each graph pair and can fail when a nonempty layer has a Hall obstruction despite equal degrees.",
+      "quantifiers": "For each distinct center pair, all three layer conditions are required jointly with equality of the center degrees.",
+      "scope_and_credit": "The authors prove the pairwise equivalence on printed pages 22–23, and the independent Lean target uses that characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint has width one, while the upper endpoint has width k−2 and is evaluated by the same condition.",
+      "clause": "classification",
+      "conclusion": "Every distinct pair is tame exactly when the width is one or the width is two and k is not congruent to three modulo four.",
+      "definitions": "Width is n−2k, and the condition k % 4 ≠ 3 is precisely noncongruence to three modulo four.",
+      "dependencies": "Transport.lean lines 247–253 give both directions, and Distance.lean line 34 expands the named width to the target expression.",
+      "hypotheses": "The classification uses both fixed bounds and has no additional restriction on vertices or the parameter residues.",
+      "nonvacuity": "The arithmetic allows both included and excluded parameters, such as (10,4) at width two and (13,5) at width three.",
+      "quantifiers": "Every integer parameter pair in the specified interval is classified by the same biconditional on ordinary graph-wide tameness.",
+      "scope_and_credit": "Mijailovic and Petrache pose the classification and TrureTuring contributors supply the exact criterion in the fixed declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d026fc377e392a6d63bb13b22546ea8369927b4ab9009591355a11b9425b6fd",
+  "repository": "lean4human/L4H-20261209-235228-956C-MijailovicPetracheKneserTameness",
+  "reviewer_operation": "site-review-DRpeWH2zYTvmUacd06Ag_CqQELcbJbuZ9Vh_3JNyB-M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete ordinary-tameness clause of Question 9.1 against the frozen manuscript and Lean target, including both parameter bounds, graph construction, every distinct vertex pair, the five defining layer sets, the tagged layer graph edges, both transport orientations, and the equivalent matching criterion. The arithmetic condition supplies the full classification in both directions and receives separate credit to the pinned TrureTuring declaration. The separate strong-tameness clause asks for the covering condition of Definition 5.3 and has its own topic.",
+  "source_digest": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88",
+  "target_id": "proposition"
+}
