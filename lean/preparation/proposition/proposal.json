@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n,k$ with $2k+1\\le n\\le 3k-2$, let $K(n,k)$ be the graph of all $k$-element subsets of $\\{1,\\ldots,n\\}$, with adjacency given by disjointness. Classify exactly the parameters for which $K(n,k)$ is tame in the sense of Definition 5.1 at every pair of distinct vertices, including adjacent pairs.",
+      "id": "parameter-range",
+      "lean_fragment": "  ∀ n k : ℕ, ∀ (hmin : 2 * k + 1 ≤ n) (hmax : n ≤ 3 * k - 2),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $n,k$ with $2k+1\\le n\\le 3k-2$, let $K(n,k)$ be the graph of all $k$-element subsets of $\\{1,\\ldots,n\\}$, with adjacency given by disjointness. Classify exactly the parameters for which $K(n,k)$ is tame in the sense of Definition 5.1 at every pair of distinct vertices, including adjacent pairs.",
+      "id": "kneser-graph",
+      "lean_fragment": "abbrev KneserTameness.Vertex (n k : ℕ) :=\n  {A : Finset (Fin n) // A.card = k}\n\n/-- Two vertices are adjacent exactly when their subsets are disjoint. -/\ndef KneserTameness.graph {n k : ℕ} (hk : 0 < k) :\n    SimpleGraph (KneserTameness.Vertex n k) where\n  Adj A B := Disjoint A.val B.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $n,k$ with $2k+1\\le n\\le 3k-2$, let $K(n,k)$ be the graph of all $k$-element subsets of $\\{1,\\ldots,n\\}$, with adjacency given by disjointness. Classify exactly the parameters for which $K(n,k)$ is tame in the sense of Definition 5.1 at every pair of distinct vertices, including adjacent pairs.",
+      "id": "all-distinct-pairs",
+      "lean_fragment": "    (∀ A B : KneserTameness.Vertex n k, A ≠ B →\n      KneserTameness.TameAt (KneserTameness.graph (by omega : 0 < k)) A B) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter range implies $k\\ge 3$ and $n>2k$. The graph $G=K(n,k)$ is finite, simple, undirected and connected. For distinct vertices $x,y$, write $D=d_G(x,y)$ for their shortest-path distance, $N(x)$ for the neighborhood of $x$, and $d_x=|N(x)|$ for its degree. Section 3 defines the matching layers as follows.\n\n$$\n\\begin{aligned}\n\\Gamma_y^*(x)&=\\{u\\in N(x): d_G(u,y)=D\\},\\\\\n\\Gamma_y^+(x)&=\\{u\\in N(x): d_G(u,y)=D+1\\},\\\\",
+      "id": "reference-layers",
+      "lean_fragment": "def KneserTameness.gammaStar {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  {u | G.Adj x u ∧ G.dist u y = G.dist x y}\n\ndef KneserTameness.gammaPlus {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  {u | G.Adj x u ∧ G.dist u y = G.dist x y + 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Gamma_y^{-1}(x)&=\\{u\\in\\Gamma_y^*(x):\\exists w\\in\\Gamma_x^*(y),\\ d_G(u,w)=D-1\\},\\\\\n\\Gamma_y^0(x)&=\\{u\\in\\Gamma_y^+(x):\\exists w\\in\\Gamma_x^+(y),\\ d_G(u,w)=D\\},\\\\\n\\Gamma_y^1(x)&=\\{u\\in\\Gamma_y^+(x)\\setminus\\Gamma_y^0(x):\\\\\n&\\qquad\\exists w\\in\\Gamma_x^+(y)\\setminus\\Gamma_x^0(y),\\ d_G(u,w)=D+1\\}.",
+      "id": "matching-layers",
+      "lean_fragment": "def KneserTameness.withWitness {V : Type*} (G : SimpleGraph V)\n    (left right : Set V) (d : ℕ) : Set V :=\n  {u | u ∈ left ∧ ∃ w ∈ right, G.dist u w = d}\n\ndef KneserTameness.gammaMinus {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  KneserTameness.withWitness G (KneserTameness.gammaStar G x y)\n    (KneserTameness.gammaStar G y x) (G.dist x y - 1)\n\ndef KneserTameness.gammaZero {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  KneserTameness.withWitness G (KneserTameness.gammaPlus G x y)\n    (KneserTameness.gammaPlus G y x) (G.dist x y)\n\ndef KneserTameness.gammaOne {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  KneserTameness.withWitness G\n    (KneserTameness.gammaPlus G x y \\ KneserTameness.gammaZero G x y)\n    (KneserTameness.gammaPlus G y x \\ KneserTameness.gammaZero G y x)\n    (G.dist x y + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exchange $x$ and $y$ to define the opposite layers. For $i\\in\\{-1,0,1\\}$ let $B^i(x,y)$ be the bipartite graph with disjoint copies $L_i,R_i$ of $\\Gamma_y^i(x),\\Gamma_x^i(y)$ as its two sides. Two copies form an edge exactly when their underlying vertices are at distance $D+i$.",
+      "id": "tagged-layer-matchings",
+      "lean_fragment": "/-- A perfect matching between the tagged sides of a layer bipartite graph. -/\ndef KneserTameness.LayerMatching {V : Type*} (G : SimpleGraph V)\n    (left right : Set V) (d : ℕ) : Prop :=\n  ∃ e : (↥left) ≃ (↥right), ∀ u : left, G.dist u.val (e u).val = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under Definition 4.2, the graph is controlled at $(x,y)$ if for each $i$ there is a nonnegative weight function $\\pi_i$ on the edges of $B^i(x,y)$, extended by zero on nonedges, satisfying either of these two sets of marginal conditions.\n\n$$\n\\begin{aligned}\n&\\forall u\\in L_i,\\ \\sum_{w\\in R_i}\\pi_i(u,w)=1/d_x,\\\\\n&\\forall w\\in R_i,\\ \\sum_{u\\in L_i}\\pi_i(u,w)\\ge 1/d_y;\\\\\n\\text{or}\\quad\n&\\forall w\\in R_i,\\ \\sum_{u\\in L_i}\\pi_i(u,w)=1/d_y,\\\\\n&\\forall u\\in L_i,\\ \\sum_{w\\in R_i}\\pi_i(u,w)\\ge 1/d_x.\n\\end{aligned}\n$$",
+      "id": "controlledness",
+      "lean_fragment": "def KneserTameness.TameAt {V : Type*} (G : SimpleGraph V) (x y : V) : Prop :=\n  Nat.card (G.neighborSet x) = Nat.card (G.neighborSet y) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaMinus G x y)\n    (KneserTameness.gammaMinus G y x) (G.dist x y - 1) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaZero G x y)\n    (KneserTameness.gammaZero G y x) (G.dist x y) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaOne G x y)\n    (KneserTameness.gammaOne G y x) (G.dist x y + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Definition 5.1 requires controlledness at $(x,y)$, equality $|\\Gamma_y^i(x)|=|\\Gamma_x^i(y)|$ for each $i\\in\\{-1,0,1\\}$, and $d_x=d_y$. By Lemma 5.2 this is equivalent to $d_x=d_y$ and a perfect matching in each of the three bipartite graphs. This equivalent formulation defines the Lean target.",
+      "id": "tame-at",
+      "lean_fragment": "def KneserTameness.TameAt {V : Type*} (G : SimpleGraph V) (x y : V) : Prop :=\n  Nat.card (G.neighborSet x) = Nat.card (G.neighborSet y) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaMinus G x y)\n    (KneserTameness.gammaMinus G y x) (G.dist x y - 1) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaZero G x y)\n    (KneserTameness.gammaZero G y x) (G.dist x y) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaOne G x y)\n    (KneserTameness.gammaOne G y x) (G.dist x y + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $r=n-2k$, the classification established by the cited TrureTuring formalization is the following necessary and sufficient condition. Let $T(A,B)$ denote tameness at $(A,B)$ in $K(n,k)$. Prove that for every $n,k$ in the stated range,\n$$\n\\begin{gathered}\n\\bigl(\\forall A,B\\in V(K(n,k)),\\ A\\ne B\\implies T(A,B)\\bigr)\\\\\n\\iff\\bigl(r=1\\bigr)\\lor\\bigl(r=2\\land k\\not\\equiv 3\\pmod 4\\bigr).\n\\end{gathered}\n$$",
+      "id": "classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, ∀ (hmin : 2 * k + 1 ≤ n) (hmax : n ≤ 3 * k - 2),\n    (∀ A B : KneserTameness.Vertex n k, A ≠ B →\n      KneserTameness.TameAt (KneserTameness.graph (by omega : 0 < k)) A B) ↔\n    n - 2 * k = 1 ∨ (n - 2 * k = 2 ∧ k % 4 ≠ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e169f24be427e5ae50e44fc1ee1802d9706846a7",
+  "reading": {
+    "en": {
+      "contribution": "For every admissible pair of parameters, the Lean target specifies a necessary and sufficient arithmetic criterion for ordinary tameness at every distinct vertex pair. It uses equal degrees and three distance-preserving layer matchings as in Lemma 5.2.",
+      "credit": "Víctor Mijailovic and Mircea Petrache pose Question 9.1 and prove Lemma 5.2 in arXiv:2612.06772v1. TrureTuring contributors supply the classification in kneser_sourceTame_iff at commit 2ba7a2390c14cf5bbb1edb249fd808df0838f758.",
+      "motivation": "Mijailovic and Petrache ask which Kneser graphs in the remaining parameter range are tame at all distinct vertex pairs. Tameness gives the hypothesis for the counting lower bound for Lin–Lu–Yau curvature in Corollary 5.5.",
+      "statement": "For positive integers $n,k$ with $2k+1\\le n\\le 3k-2$, let $K(n,k)$ be the graph of all $k$-element subsets of $\\{1,\\ldots,n\\}$, with adjacency given by disjointness. Classify exactly the parameters for which $K(n,k)$ is tame in the sense of Definition 5.1 at every pair of distinct vertices, including adjacent pairs.\n\nWriting $r=n-2k$, the classification established by the cited TrureTuring formalization is the following necessary and sufficient condition. Let $T(A,B)$ denote tameness at $(A,B)$ in $K(n,k)$. Prove that for every $n,k$ in the stated range,\n$$\n\\begin{gathered}\n\\bigl(\\forall A,B\\in V(K(n,k)),\\ A\\ne B\\implies T(A,B)\\bigr)\\\\\n\\iff\\bigl(r=1\\bigr)\\lor\\bigl(r=2\\land k\\not\\equiv 3\\pmod 4\\bigr).\n\\end{gathered}\n$$",
+      "title": "Mijailovic–Petrache Question 9.1 on tameness of Kneser graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标按引理 5.2 用中心度相等、三个距离层各有完美匹配来表达普通驯性，并对区间内每对整数参数给出全图驯性的必要充分条件。",
+      "credit": "Víctor Mijailovic 与 Mircea Petrache 在 arXiv:2612.06772v1 中提出问题 9.1 并证明引理 5.2。精确分类由 TrureTuring 贡献者在固定提交 2ba7a2390c14cf5bbb1edb249fd808df0838f758 的 kneser_sourceTame_iff 给出。",
+      "motivation": "Mijailovic 与 Petrache 询问剩余参数区间内，哪些 Kneser 图在每对不同顶点处都满足驯性。驯性是推论 5.5 应用分层计数得到 Lin–Lu–Yau 曲率下界的条件。",
+      "statement": "设正整数 $n,k$ 满足 $2k+1\\le n\\le 3k-2$，Kneser 图 $K(n,k)$ 的顶点为 $\\{1,\\ldots,n\\}$ 的全部 $k$ 元子集，两个顶点在对应子集不交时相邻。请确定恰好哪些参数使得该图在每一对不同顶点处均满足定义 5.1 的驯性，其中也包括相邻顶点对。\n\n令 $r=n-2k$，所引 TrureTuring 形式化解答给出的分类是如下必要充分条件。用 $T(A,B)$ 表示 $K(n,k)$ 在 $(A,B)$ 处的驯性。证明对上述范围内的每一对 $n,k$，均有\n$$\n\\begin{gathered}\n\\bigl(\\forall A,B\\in V(K(n,k)),\\ A\\ne B\\implies T(A,B)\\bigr)\\\\\n\\iff\\bigl(r=1\\bigr)\\lor\\bigl(r=2\\land k\\not\\equiv 3\\pmod 4\\bigr).\n\\end{gathered}\n$$",
+      "title": "Mijailovic–Petrache 问题 9.1：Kneser 图的驯性分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235228-956C-MijailovicPetracheKneserTameness",
+  "review_scope": {
+    "boundary_cases": "At k=3 only n=7 is allowed. Adjacent centers use D=1 and the minus layer tests D−1=0. A matching on two empty parts is represented by their unique empty equivalence.",
+    "correspondence": {
+      "conclusion": "For every parameter pair in the interval, graph-wide ordinary tameness is equivalent to width one or width two with k not congruent to three modulo four.",
+      "correspondence": "A ground-set bijection identifies the paper vertices with the Finset subtype. The three distance tests give the paper's bipartite edges and an edge-preserving equivalence realizes each perfect matching.",
+      "definitions": "Section 7.6 supplies the Kneser graph, section 3 the matching layers, section 4 the layer graphs and controlled plans, and Lemma 5.2 the equal-degree and perfect-matching characterization.",
+      "hypotheses": "Both endpoints of the Question 9.1 interval are included. The bounds imply k≥3 and n>2k. The pair premise is distinctness, with both adjacent and nonadjacent pairs in scope.",
+      "reviewer": "site-review-DRpeWH2zYTvmUacd06Ag_CqQELcbJbuZ9Vh_3JNyB-M",
+      "scope": "The frozen target resolves the ordinary-tameness clause of Question 9.1 throughout its interval. The strong-tameness clause additionally asks for the minimum-cover condition of Definition 5.3 and has its own topic.",
+      "source_statement": "Section 9, printed page 46, Question 9.1 asks which Kneser graphs with 2k+1≤n≤3k−2 are tame at every pair. Definition 5.1 specifies all distinct pairs."
+    },
+    "dependencies": "The target uses Mathlib, the source correspondence uses Definition 4.2, Definition 5.1 and Lemma 5.2, and the proof candidate cites the pinned transport and matching declarations.",
+    "domains": "Parameters range over the natural numbers with the source bounds. Vertices are all k-element subsets of an n-element ground set, and each layer is a subset of one center's neighborhood.",
+    "nonvacuity": "The source range contains K(7,3) with both adjacent and nonadjacent distinct pairs. It contains K(10,4) at width two and K(13,5) at width three, on opposite sides of the arithmetic criterion.",
+    "preparer": "site-publication-e169f24be427e5ae50e44fc1ee1802d9706846a7",
+    "reviewer": "site-review-DRpeWH2zYTvmUacd06Ag_CqQELcbJbuZ9Vh_3JNyB-M",
+    "source_sha256": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88",
+    "target_digest": "f3a4bb4cd98e44abcbbeea6ac879e5967db4b2595628941575cb5e959a632438"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Víctor Mijailovic",
+      "Mircea Petrache"
+    ],
+    "locator": "arXiv:2612.06772v1. §9, printed p. 46, Question 9.1, tameness clause. Definition 5.1 and Lemma 5.2, printed pp. 22–23.",
+    "path": "README.md",
+    "prior_credit": "Mijailovic and Petrache define tameness, prove Lemma 5.2 and pose the classification in Question 9.1. The TrureTuring contributors prove the full classification in Transport.kneser_sourceTame_iff at the fixed revision. For $r=n-2k$, the necessary and sufficient condition is $r=1$ or $r=2$ and $k\\not\\equiv 3\\pmod 4$.",
+    "revision": "e169f24be427e5ae50e44fc1ee1802d9706846a7",
+    "sha256": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88"
+  },
+  "source_digest": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88",
+  "sources": {
+    "README.md": {
+      "sha256": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Vertices of the Kneser graph on an n-element ground set. -/\nabbrev KneserTameness.Vertex (n k : ℕ) :=\n  {A : Finset (Fin n) // A.card = k}\n\n/-- Two vertices are adjacent exactly when their subsets are disjoint. -/\ndef KneserTameness.graph {n k : ℕ} (hk : 0 < k) :\n    SimpleGraph (KneserTameness.Vertex n k) where\n  Adj A B := Disjoint A.val B.val\n  symm := ⟨by\n    intro _ _ h\n    exact disjoint_comm.mp h⟩\n  loopless := ⟨fun A h => by\n    have hEmpty : A.val = ∅ := disjoint_self.mp h\n    have hZero : k = 0 := by simpa [hEmpty] using A.property.symm\n    exact (Nat.ne_of_gt hk) hZero⟩\n\ndef KneserTameness.gammaStar {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  {u | G.Adj x u ∧ G.dist u y = G.dist x y}\n\ndef KneserTameness.gammaPlus {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  {u | G.Adj x u ∧ G.dist u y = G.dist x y + 1}\n\n/-- Restrict the first set to vertices with a witness in the second. -/\ndef KneserTameness.withWitness {V : Type*} (G : SimpleGraph V)\n    (left right : Set V) (d : ℕ) : Set V :=\n  {u | u ∈ left ∧ ∃ w ∈ right, G.dist u w = d}\n\ndef KneserTameness.gammaMinus {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  KneserTameness.withWitness G (KneserTameness.gammaStar G x y)\n    (KneserTameness.gammaStar G y x) (G.dist x y - 1)\n\ndef KneserTameness.gammaZero {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  KneserTameness.withWitness G (KneserTameness.gammaPlus G x y)\n    (KneserTameness.gammaPlus G y x) (G.dist x y)\n\ndef KneserTameness.gammaOne {V : Type*} (G : SimpleGraph V) (x y : V) : Set V :=\n  KneserTameness.withWitness G\n    (KneserTameness.gammaPlus G x y \\ KneserTameness.gammaZero G x y)\n    (KneserTameness.gammaPlus G y x \\ KneserTameness.gammaZero G y x)\n    (G.dist x y + 1)\n\n/-- A perfect matching between the tagged sides of a layer bipartite graph. -/\ndef KneserTameness.LayerMatching {V : Type*} (G : SimpleGraph V)\n    (left right : Set V) (d : ℕ) : Prop :=\n  ∃ e : (↥left) ≃ (↥right), ∀ u : left, G.dist u.val (e u).val = d\n\n/-- Definition 5.1, in the equivalent form of Lemma 5.2. -/\ndef KneserTameness.TameAt {V : Type*} (G : SimpleGraph V) (x y : V) : Prop :=\n  Nat.card (G.neighborSet x) = Nat.card (G.neighborSet y) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaMinus G x y)\n    (KneserTameness.gammaMinus G y x) (G.dist x y - 1) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaZero G x y)\n    (KneserTameness.gammaZero G y x) (G.dist x y) ∧\n  KneserTameness.LayerMatching G (KneserTameness.gammaOne G x y)\n    (KneserTameness.gammaOne G y x) (G.dist x y + 1)\n\n/-- The tameness classification in Mijailovic–Petrache Question 9.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, ∀ (hmin : 2 * k + 1 ≤ n) (hmax : n ≤ 3 * k - 2),\n    (∀ A B : KneserTameness.Vertex n k, A ≠ B →\n      KneserTameness.TameAt (KneserTameness.graph (by omega : 0 < k)) A B) ↔\n    n - 2 * k = 1 ∨ (n - 2 * k = 2 ∧ k % 4 ≠ 3)\n",
+    "state": "preparing",
+    "target_digest": "f3a4bb4cd98e44abcbbeea6ac879e5967db4b2595628941575cb5e959a632438"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该分类精确确定在 Kneser 图的剩余参数范围内，何时每一对不同顶点均可应用推论 5.5，借邻域分层计数得到 Lin–Lu–Yau 曲率的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=3 only n=7 is allowed. Adjacent centers use D=1 and the minus layer tests D−1=0. A matching on two empty parts is represented by their unique empty equivalence.",
+        "correspondence": {
+          "conclusion": "For every parameter pair in the interval, graph-wide ordinary tameness is equivalent to width one or width two with k not congruent to three modulo four.",
+          "correspondence": "A ground-set bijection identifies the paper vertices with the Finset subtype. The three distance tests give the paper's bipartite edges and an edge-preserving equivalence realizes each perfect matching.",
+          "definitions": "Section 7.6 supplies the Kneser graph, section 3 the matching layers, section 4 the layer graphs and controlled plans, and Lemma 5.2 the equal-degree and perfect-matching characterization.",
+          "hypotheses": "Both endpoints of the Question 9.1 interval are included. The bounds imply k≥3 and n>2k. The pair premise is distinctness, with both adjacent and nonadjacent pairs in scope.",
+          "reviewer": "site-review-DRpeWH2zYTvmUacd06Ag_CqQELcbJbuZ9Vh_3JNyB-M",
+          "scope": "The frozen target resolves the ordinary-tameness clause of Question 9.1 throughout its interval. The strong-tameness clause additionally asks for the minimum-cover condition of Definition 5.3 and has its own topic.",
+          "source_statement": "Section 9, printed page 46, Question 9.1 asks which Kneser graphs with 2k+1≤n≤3k−2 are tame at every pair. Definition 5.1 specifies all distinct pairs."
+        },
+        "dependencies": "The target uses Mathlib, the source correspondence uses Definition 4.2, Definition 5.1 and Lemma 5.2, and the proof candidate cites the pinned transport and matching declarations.",
+        "domains": "Parameters range over the natural numbers with the source bounds. Vertices are all k-element subsets of an n-element ground set, and each layer is a subset of one center's neighborhood.",
+        "evidence": {
+          "audit_sha256": "e9f3a90d86a3077a8aa942f9b24cb28c2ce30bf4e3b8f6874f3cd7c54e9d02cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d026fc377e392a6d63bb13b22546ea8369927b4ab9009591355a11b9425b6fd"
+        },
+        "nonvacuity": "The source range contains K(7,3) with both adjacent and nonadjacent distinct pairs. It contains K(10,4) at width two and K(13,5) at width three, on opposite sides of the arithmetic criterion.",
+        "preparer": "site-publication-e169f24be427e5ae50e44fc1ee1802d9706846a7",
+        "reviewer": "site-review-DRpeWH2zYTvmUacd06Ag_CqQELcbJbuZ9Vh_3JNyB-M",
+        "source_sha256": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88",
+        "target_digest": "f3a4bb4cd98e44abcbbeea6ac879e5967db4b2595628941575cb5e959a632438"
+      },
       "source": {
         "authors": [
           "Víctor Mijailovic",
@@ -35,7 +59,7 @@
         "revision": "e169f24be427e5ae50e44fc1ee1802d9706846a7",
         "sha256": "d6d989c5da50c4c66924e21a38099462a47e71da6aa344392f93d31cb41f7f88"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3a4bb4cd98e44abcbbeea6ac879e5967db4b2595628941575cb5e959a632438"
     }
   }
